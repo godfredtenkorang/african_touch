@@ -1,0 +1,294 @@
+{% extends 'mysite/base.html' %}
+{% load static %}
+{% block content %}
+<!-- content begin -->
+<div class="no-bottom no-top" id="content">
+    <div id="top"></div>
+    <!-- section begin -->
+    <section id="subheader" class="jarallax">
+        <img src="{% static 'mysite/images/background/4.jpg' %}" class="jarallax-img" alt="">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3 text-center">
+                    <h1>Blog</h1>
+                    <div class="de-separator"></div>
+                    <p class="lead">Stay updated with the latest trends, tips, and stories from our barbershop</p>
+                </div>
+            </div>
+        </div>
+        <div class="de-gradient-edge-bottom"></div>
+    </section>
+    <!-- section close -->
+
+    <section id="section-content" class="no-top" aria-label="section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    {% if posts %}
+                    {% for post in posts %}
+                    <div class="de-blog-c1">
+                        <div class="row gx-5">
+                            <div class="col-lg-6">
+                                {% if post.image %}
+                                <div class="d-date">
+                                    <div class="d-month">
+                                        {{ post.published_at|date:"M" }}
+                                    </div>
+                                    <div class="d-day">
+                                        {{ post.published_at|date:"d" }}
+                                    </div>
+                                </div>
+                                <div class="d-image">
+                                    <img src="{{ post.image.url }}" class="img-fluid" alt="{{ post.title }}">
+                                </div>
+                                {% else %}
+                                <div class="d-date">
+                                    <div class="d-month">
+                                        {{ post.published_at|date:"M" }}
+                                    </div>
+                                    <div class="d-day">
+                                        {{ post.published_at|date:"d" }}
+                                    </div>
+                                </div>
+                                <div class="d-image">
+                                    <img src="{% static 'mysite/images/blog/default.jpg' %}" class="img-fluid"
+                                        alt="{{ post.title }}">
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-lg-5">
+                                <div class="post-meta mb-2">
+                                    <span class="post-date">
+                                        <i class="fa fa-calendar"></i>
+                                        {{ post.published_at|date:"F d, Y" }}
+                                    </span>
+                                    {% if post.author %}
+                                    <span class="post-author ms-3">
+                                        <i class="fa fa-user"></i>
+                                        {{ post.author.get_full_name|default:post.author.username }}
+                                    </span>
+                                    {% endif %}
+                                </div>
+                                <h4>{{ post.title }}</h4>
+                                <p>{{ post.excerpt|default:post.content|striptags|truncatechars:200 }}</p>
+
+                                {% if post.tags %}
+                                <div class="post-tags mb-3">
+                                    {% for tag in post.get_tags_list %}
+                                    <span class="badge bg-secondary me-1">#{{ tag }}</span>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+
+                                <a class="btn-main" href="{% url 'blog_single' slug=post.slug %}">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <!-- Pagination -->
+                    <div class="spacer-single"></div>
+                    <div class="col-lg-12 text-center">
+                        <div class="pagination">
+                            {% if posts.has_previous %}
+                            <a href="?page={{ posts.previous_page_number }}">&laquo;</a>
+                            {% else %}
+                            <a href="#" class="disabled">&laquo;</a>
+                            {% endif %}
+
+                            {% for i in posts.paginator.page_range %}
+                            {% if posts.number == i %}
+                            <a href="#" class="active">{{ i }}</a>
+                            {% else %}
+                            <a href="?page={{ i }}">{{ i }}</a>
+                            {% endif %}
+                            {% endfor %}
+
+                            {% if posts.has_next %}
+                            <a href="?page={{ posts.next_page_number }}">&raquo;</a>
+                            {% else %}
+                            <a href="#" class="disabled">&raquo;</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% else %}
+                    <!-- No blog posts found -->
+                    <div class="col-lg-12 text-center">
+                        <div class="spacer-double"></div>
+                        <h3>No blog posts available</h3>
+                        <p>Check back soon for our latest articles and updates.</p>
+                        <div class="spacer-double"></div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<style>
+    .de-blog-c1 {
+        margin-bottom: 60px;
+        padding-bottom: 60px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .de-blog-c1:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .d-date {
+        background: #c9a84c;
+        color: #fff;
+        text-align: center;
+        padding: 10px 15px;
+        border-radius: 8px;
+        display: inline-block;
+        margin-bottom: 15px;
+        min-width: 60px;
+    }
+
+    .d-date .d-month {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .d-date .d-day {
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .d-image {
+        overflow: hidden;
+        border-radius: 12px;
+        position: relative;
+    }
+
+    .d-image img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .d-image:hover img {
+        transform: scale(1.05);
+    }
+
+    .post-meta {
+        font-size: 14px;
+        color: #6c757d;
+    }
+
+    .post-meta i {
+        color: #c9a84c;
+    }
+
+    .post-tags .badge {
+        background: #f8f9fa !important;
+        color: #333 !important;
+        padding: 5px 12px;
+        font-weight: 400;
+        border: 1px solid #e9ecef;
+    }
+
+    .post-tags .badge:hover {
+        background: #c9a84c !important;
+        color: #fff !important;
+        border-color: #c9a84c;
+    }
+
+    .btn-main {
+        background: #c9a84c;
+        color: #fff;
+        padding: 10px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+        border: none;
+    }
+
+    .btn-main:hover {
+        background: #b8963a;
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(201, 168, 76, 0.3);
+    }
+
+    .pagination {
+        display: inline-block;
+    }
+
+    .pagination a {
+        color: #333;
+        float: left;
+        padding: 8px 16px;
+        text-decoration: none;
+        transition: background-color .3s;
+        border: 1px solid #ddd;
+        margin: 0 2px;
+    }
+
+    .pagination a.active {
+        background-color: #c9a84c;
+        color: white;
+        border: 1px solid #c9a84c;
+    }
+
+    .pagination a:hover:not(.active) {
+        background-color: #f8f9fa;
+    }
+
+    .pagination a.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .de-separator {
+        width: 50px;
+        height: 3px;
+        background: #c9a84c;
+        margin: 20px auto;
+    }
+
+    /* Sidebar styles if added later */
+    .blog-sidebar {
+        padding-left: 30px;
+    }
+
+    @media (max-width: 768px) {
+        .blog-sidebar {
+            padding-left: 0;
+            margin-top: 40px;
+        }
+
+        .d-image img {
+            height: 200px;
+        }
+
+        .de-blog-c1 {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Initialize jarallax
+        if (typeof jarallax !== 'undefined') {
+            jarallax(document.querySelectorAll('.jarallax'), {
+                speed: 0.5
+            });
+        }
+    });
+</script>
+{% endblock %}

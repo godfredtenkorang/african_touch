@@ -1,0 +1,137 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    {% if title %}
+        <title>{{ title }} - African Touch</title>
+    {% else %}
+        <title>African Touch</title>
+    {% endif %}
+    <link rel="icon" href="{% static 'mysite/images/icon.png' %}" type="image/gif" sizes="16x16">
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="African Touch" name="description">
+    <meta content="" name="keywords">
+    <meta content="" name="author">
+    <!-- CSS Files
+    ================================================== -->
+    <link href="{% static 'mysite/css/bootstrap.min.css' %}" rel="stylesheet" type="text/css" id="bootstrap">
+    <link href="{% static 'mysite/css/mdb.min.css' %}" rel="stylesheet" type="text/css" id="mdb">
+    <link href="{% static 'mysite/css/plugins.css' %}" rel="stylesheet" type="text/css">
+    <link href="{% static 'mysite/css/style.css' %}" rel="stylesheet" type="text/css">
+    <link href="{% static 'mysite/css/coloring.css' %}" rel="stylesheet" type="text/css">
+    <!-- color scheme -->
+    <link id="colors" href="{% static 'mysite/css/colors/scheme-01.css' %}" rel="stylesheet" type="text/css">
+</head>
+
+<body class="dark-scheme">
+    <div id="wrapper">
+
+        <!-- page preloader begin -->
+        <div id="de-loader"></div>
+        <!-- page preloader close -->
+
+        <!-- header begin -->
+        <header class="transparent">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="de-flex sm-pt10">
+                            <div class="de-flex-col">
+                                <div class="de-flex-col">
+                                    <!-- logo begin -->
+                                    <div id="logo">
+                                        <a href="{% url 'index' %}">
+                                            <img class="logo-main" src="{% static 'mysite/images/logo.png' %}" alt="">
+                                            <img class="logo-mobile" src="{% static 'mysite/images/logo-mobile.png' %}"
+                                                alt="">
+                                        </a>
+                                    </div>
+                                    <!-- logo close -->
+                                </div>
+                            </div>
+                            <div class="de-flex-col header-col-mid">
+                                <ul id="mainmenu">
+                                    <li><a class="menu-item" href="{% url 'index' %}">Home</a>
+                                        
+                                    </li>
+                                    <li><a class="menu-item" href="{% url 'services' %}">Services</a>
+                                        <ul>
+                                            <li><a class="menu-item" href="{% url 'services' %}">All Services</a></li>
+                                            <li><a class="menu-item" href="{% url 'service_single' %}">Service Single</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a class="menu-item" href="#">About</a>
+                                        <ul>
+                                            <li><a class="menu-item" href="{% url 'about' %}">About Us</a></li>
+                                            <li><a class="menu-item" href="{% url 'team' %}">Our Team</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a class="menu-item" href="{% url 'booking' %}">Book Now</a></li>
+                                    <li><a class="menu-item" href="{% url 'blog' %}">Blog</a></li>
+                                    <li><a class="menu-item" href="#">Extras</a>
+                                        <ul>
+                                            <li><a class="menu-item" href="{% url 'contact' %}">Contact</a></li>
+                                            <li><a class="menu-item" href="{% url 'gallery' %}">Gallery</a></li>
+                                            <li><a class="menu-item" href="{% url 'pricing' %}">Pricing</a></li>
+                                            <li><a class="menu-item" href="{% url 'testimonials' %}">Testimonials</a></li>
+                                            {% if request.user.is_authenticated %}
+                                            <li><a class="menu-item" href="{% url 'logout' %}">Logout</a></li>
+                                            {% else %}
+                                            <li><a class="menu-item" href="{% url 'login' %}">Login as Barber</a></li>
+                                            {% endif %}
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="de-flex-col">
+                                <div class="menu_side_area">
+                                    <a href="{% url 'booking' %}" class="btn-main">Book Now</a>
+                                    <span id="menu-btn"></span>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- header close -->
+        {% block content %}{% endblock %}
+        <!-- content close -->
+        <a href="#" id="back-to-top"></a>
+        <!-- footer begin -->
+        <footer>
+            <div class="container">
+                <div class="row g-4">
+
+                    <div class="col-lg-4 text-lg-start text-center">
+                        <div class="social-icons">
+                            <a href="#"><i class="fa fa-facebook fa-lg"></i></a>
+                            <a href="#"><i class="fa fa-twitter fa-lg"></i></a>
+                            <a href="#"><i class="fa fa-linkedin fa-lg"></i></a>
+                            <a href="#"><i class="fa fa-pinterest fa-lg"></i></a>
+                            <a href="#"><i class="fa fa-rss fa-lg"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 text-lg-center text-center">
+                        <img src="{% static 'mysite/images/logo.png' %}" class="" alt="">
+                    </div>
+                    <div class="col-lg-4 text-lg-end text-center">
+                        Copyright 2026 - Godey Tech
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- footer close -->
+    </div>
+
+    <!-- Javascript Files
+    ================================================== -->
+    <script src="{% static 'mysite/js/plugins.js' %}"></script>
+    <script src="{% static 'mysite/js/designesia.js' %}"></script>
+    <script src="{% static 'mysite/js/custom-marquee.js' %}"></script>
+</body>
+
+</html>

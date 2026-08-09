@@ -1,0 +1,278 @@
+{% extends 'mysite/base.html' %}
+{% load static %}
+{% block content %}
+<div class="no-bottom no-top" id="content">
+    <div id="top"></div>
+    <section id="subheader" class="jarallax">
+        <img src="{% static 'mysite/images/background/6.jpg' %}" class="jarallax-img" alt="">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3 text-center">
+                    <h1>Booking</h1>
+                    <div class="de-separator"></div>
+                </div>
+            </div>
+        </div>
+        <div class="de-gradient-edge-bottom"></div>
+    </section>
+
+    <section id="section-form" class="no-top">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-10 offset-md-1">
+
+                    {% if submitted %}
+                        <div id="success_message" class='success'>
+                            Your message has been sent successfully. Refresh this page if you want to send more messages.
+                        </div>
+                    {% endif %}
+
+                    <form name="contactForm" id='contact_form' class="form-border" method="post" action="{% url 'booking' %}">
+                        {% csrf_token %}
+                        <div id="step-1" class="row">
+                            <h3 class="s2">Choose Services</h3>
+                            <div id="services_error" class="error" style="display:none;">Please select at least one service.</div>
+
+                            <div class="row">
+                                <div class="col-xl-3 col-lg-6">
+                                    <div class="sc-group">
+                                        <h5>Haircuts</h5>
+                                        <div class="form-group">
+                                          <input type="checkbox" name="services" id="s_a1" value="Regular Haircut">
+                                          <label for="s_a1">Regular Haircut</label>
+                                        </div>
+                                        <div class="form-group">
+                                          <input type="checkbox" name="services" id="s_a2" value="Scissors Haircut">
+                                          <label for="s_a2">Scissors Haircut</label>
+                                        </div>
+                                        <div class="form-group">
+                                          <input type="checkbox" name="services" id="s_a3" value="Kids Haircut">
+                                          <label for="s_a3">Kids Haircut</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-xl-3 col-lg-6">
+                                    <div class="sc-group">
+                                        <h5>Shave</h5>
+                                        <div class="form-group">
+                                          <input type="checkbox" name="services" id="s_b1" value="Head Shave">
+                                          <label for="s_b1">Head Shave</label>
+                                        </div>
+                                        <div class="form-group">
+                                          <input type="checkbox" name="services" id="s_b2" value="Royal Shave">
+                                          <label for="s_b2">Royal Shave</label>
+                                        </div>
+                                        <div class="form-group">
+                                          <input type="checkbox" name="services" id="s_b3" value="Royal Head Shave">
+                                          <label for="s_b3">Royal Head Shave</label>
+                                        </div>
+                                        <div class="form-group">
+                                          <input type="checkbox" name="services" id="s_b4" value="Beard Trim No Shave">
+                                          <label for="s_b4">Beard Trim No Shave</label>
+                                        </div>
+                                        <div class="form-group">
+                                          <input type="checkbox" name="services" id="s_b5" value="Beard Trim Shave">
+                                          <label for="s_b5">Beard Trim Shave</label>
+                                        </div>
+                                        <div class="form-group">
+                                          <input type="checkbox" name="services" id="s_b6" value="Beard Shave Up">
+                                          <label for="s_b6">Beard Shave Up</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-xl-3 col-lg-6">
+                                    <div class="sc-group">
+                                        <h5>Facial</h5>
+                                        <div class="form-group">
+                                          <input type="checkbox" name="services" id="s_c1" value="Deep Pore Cleansing">
+                                          <label for="s_c1">Deep Pore Cleansing</label>
+                                        </div>
+                                        <div class="form-group">
+                                          <input type="checkbox" name="services" id="s_c2" value="Aromatherapy Facial">
+                                          <label for="s_c2">Aromatherapy Facial</label>
+                                        </div>
+                                        <div class="form-group">
+                                          <input type="checkbox" name="services" id="s_c3" value="Acne Problem Facial">
+                                          <label for="s_c3">Acne Problem Facial</label>
+                                        </div>
+                                        <div class="form-group">
+                                          <input type="checkbox" name="services" id="s_c4" value="European Facial">
+                                          <label for="s_c4">European Facial</label>
+                                        </div>
+                                        <div class="form-group">
+                                          <input type="checkbox" name="services" id="s_c5" value="Glycolic Peel Facial">
+                                          <label for="s_c5">Glycolic Peel Facial</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-xl-3 col-lg-6">
+                                    <div class="sc-group">
+                                        <h5>Package</h5>
+                                        <div class="form-group">
+                                          <input type="checkbox" name="services" id="s_d1" value="Haircut + Shave">
+                                          <label for="s_d1">Haircut + Shave</label>
+                                        </div>
+                                        <div class="form-group">
+                                          <input type="checkbox" name="services" id="s_d2" value="Haircut + Beard Trim">
+                                          <label for="s_d2">Haircut + Beard Trim</label>
+                                        </div>
+                                        <div class="form-group">
+                                          <input type="checkbox" name="services" id="s_d3" value="Haircut + Beard Trim Shave">
+                                          <label for="s_d3">Haircut + Beard Trim Shave</label>
+                                        </div>
+                                        <div class="form-group">
+                                          <input type="checkbox" name="services" id="s_d4" value="Haircut + Beard Shape Up">
+                                          <label for="s_d4">Haircut + Beard Shape Up</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="spacer-single"></div>
+
+                            <div class="row">
+                                <div class="col-lg-6 mb-sm-30">
+    <h3 class="s2">Choose Staff</h3>
+    <div class="de_form de_radio">
+        {% if barbers %}
+            {% for barber in barbers %}
+                <div class="radio-img">
+                    <input id="radio-{{ barber.id }}" name="staff" type="radio" value="{{ barber.id }}" {% if forloop.first %}checked="checked"{% endif %}>
+                    <label for="radio-{{ barber.id }}">
+                        {% if barber.profile_picture %}
+                            <img src="{{ barber.profile_picture.url }}" alt="{{ barber.user.username }}">
+                        {% else %}
+                            <img src="{% static 'mysite/images/team/default.jpg' %}" alt="{{ barber.user.username }}">
+                        {% endif %}
+                        {{ barber.user.get_full_name|default:barber.user.username }}
+                    </label>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info">
+                No barbers available at the moment. Please check back later.
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+                                <div class="col-lg-6">
+                                    <h3 class="s2">Select Date</h3>
+                                    <input type="date" name="date" id="date" class="form-control" min="1997-01-01" required />
+                                    <div class="spacer-single"></div>
+                                    <h3 class="s2">Select Time</h3>
+                                    <div class="custom_radio">
+                                      <div class="radio-opt"><input type="radio" id="choose_8AM" value="8:00 AM" name="time" checked><label for="choose_8AM">8:00 AM</label></div>
+                                      <div class="radio-opt"><input type="radio" id="choose_9AM" value="9:00 AM" name="time"><label for="choose_9AM">9:00 AM</label></div>
+                                      <div class="radio-opt"><input type="radio" id="choose_10AM" value="10:00 AM" name="time"><label for="choose_10AM">10:00 AM</label></div>
+                                      <div class="radio-opt"><input type="radio" id="choose_11AM" value="11:00 AM" name="time"><label for="choose_11AM">11:00 AM</label></div>
+                                      <div class="radio-opt"><input type="radio" id="choose_12AM" value="12:00 PM" name="time"><label for="choose_12AM">12:00 PM</label></div>
+                                      <div class="radio-opt"><input type="radio" id="choose_1PM" value="1:00 PM" name="time"><label for="choose_1PM">1:00 PM</label></div>
+                                      <div class="radio-opt"><input type="radio" id="choose_2PM" value="2:00 PM" name="time"><label for="choose_2PM">2:00 PM</label></div>
+                                      <div class="radio-opt"><input type="radio" id="choose_3PM" value="3:00 PM" name="time"><label for="choose_3PM">3:00 PM</label></div>
+                                      <div class="radio-opt"><input type="radio" id="choose_4PM" value="4:00 PM" name="time"><label for="choose_4PM">4:00 PM</label></div>
+                                      <div class="radio-opt"><input type="radio" id="choose_5PM" value="5:00 PM" name="time"><label for="choose_5PM">5:00 PM</label></div>
+                                      <div class="radio-opt"><input type="radio" id="choose_6PM" value="6:00 PM" name="time"><label for="choose_6PM">6:00 PM</label></div>
+                                      <div class="radio-opt"><input type="radio" id="choose_7PM" value="7:00 PM" name="time"><label for="choose_7PM">7:00 PM</label></div>
+                                      <div class="radio-opt"><input type="radio" id="choose_8PM" value="8:00 PM" name="time"><label for="choose_8PM">8:00 PM</label></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="spacer-single"></div>
+
+                            <div class="row">
+                                <h3 class="s2">Your details</h3>
+                                <div class="col-lg-6">
+                                    <div id='name_error' class='error' style="display:none;">Please enter your name.</div>
+                                    <div class="mb25">
+                                        <input type='text' name='name' id='name' class="form-control" placeholder="Your Name" required>
+                                    </div>
+                                    <div id='email_error' class='error' style="display:none;">Please enter your valid E-mail ID.</div>
+                                    <div class="mb25">
+                                        <input type='email' name='email' id='email' class="form-control" placeholder="Your Email" required>
+                                    </div>
+                                    <div id='phone_error' class='error' style="display:none;">Please enter your phone number.</div>
+                                    <div class="mb25">
+                                        <input type='text' name='phone' id='phone' class="form-control" placeholder="Your Phone" required>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div id='message_error' class='error' style="display:none;">Please enter your message.</div>
+                                    <div>
+                                        <textarea name='message' id='message' class="form-control" placeholder="Your Message"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-12">
+                                    <div class="g-recaptcha" data-sitekey="copy-your-site-key-here"></div>
+                                    <p id='submit' class="mt20">
+                                        <input type='submit' id='send_message' value='Submit Form' class="btn-main">
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div id="success_message" class='success' style="display:none;">
+                        Your message has been sent successfully. Refresh this page if you want to send more messages.
+                    </div>
+                    <div id="error_message" class='error' style="display:none;">
+                        Sorry there was an error sending your form.
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+document.getElementById('contact_form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    const submitBtn = document.getElementById('send_message');
+    const successMsg = document.getElementById('success_message');
+    const errorMsg = document.getElementById('error_message');
+
+    document.querySelectorAll('.error').forEach(el => el.style.display = 'none');
+    successMsg.style.display = 'none';
+    errorMsg.style.display = 'none';
+
+    submitBtn.disabled = true;
+    submitBtn.value = 'Sending...';
+
+    fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    })
+    .then(res => res.json().then(data => ({ status: res.status, body: data })))
+    .then(({ status, body }) => {
+        submitBtn.disabled = false;
+        submitBtn.value = 'Submit Form';
+        if (status === 200 && body.success) {
+            form.style.display = 'none';
+            successMsg.style.display = 'block';
+        } else {
+            errorMsg.style.display = 'block';
+            if (body.errors) {
+                Object.keys(body.errors).forEach(field => {
+                    const el = document.getElementById(field + '_error');
+                    if (el) el.style.display = 'block';
+                });
+            }
+        }
+    })
+    .catch(() => {
+        submitBtn.disabled = false;
+        submitBtn.value = 'Submit Form';
+        errorMsg.style.display = 'block';
+    });
+});
+</script>
+{% endblock %}

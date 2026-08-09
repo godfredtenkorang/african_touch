@@ -1,0 +1,585 @@
+{% extends 'mysite/base.html' %}
+{% load static %}
+{% block content %}
+<!-- content begin -->
+<div class="no-bottom no-top" id="content">
+    <div id="top"></div>
+    <!-- section begin -->
+    <section id="subheader" class="jarallax">
+        {% if blog.image %}
+        <img src="{{ blog.image.url }}" class="jarallax-img" alt="{{ blog.title }}">
+        {% else %}
+        <img src="{% static 'mysite/images/background/9.jpg' %}" class="jarallax-img" alt="">
+        {% endif %}
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <h1 class="blog-title">{{ blog.title }}</h1>
+                    <div class="de-separator"></div>
+                    <div class="post-meta">
+                        <span><i class="fa fa-calendar"></i> {{ blog.published_at|date:"F d, Y" }}</span>
+                        {% if blog.author %}
+                        <span class="ms-3"><i class="fa fa-user"></i> {{ blog.author.get_full_name|default:blog.author.username }}</span>
+                        {% endif %}
+                        <span class="ms-3"><i class="fa fa-comments"></i> {{ comments.count }} Comments</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="de-gradient-edge-bottom"></div>
+    </section>
+    <!-- section close -->
+
+    <section aria-label="section" class="no-top">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="blog-read">
+                        <div class="post-text">
+                            {{ blog.content|safe }}
+                        </div>
+
+                        <!-- Tags -->
+                        {% if blog.tags %}
+                        <div class="post-tags mt-4">
+                            <strong>Tags:</strong>
+                            {% for tag in blog.get_tags_list %}
+                            <a href="{% url 'blog' %}?search={{ tag }}"
+                                class="badge bg-light text-dark text-decoration-none me-1">#{{ tag }}</a>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <!-- Share Buttons -->
+                        <div class="share-buttons mt-4">
+                            <strong>Share:</strong>
+                            <a href="https://twitter.com/intent/tweet?text={{ blog.title|urlencode }}&url={{ request.build_absolute_uri }}"
+                                target="_blank" class="btn btn-sm btn-outline-dark me-1">
+                                <i class="fa fa-twitter"></i>
+                            </a>
+                            <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}"
+                                target="_blank" class="btn btn-sm btn-outline-dark me-1">
+                                <i class="fa fa-facebook"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri }}"
+                                target="_blank" class="btn btn-sm btn-outline-dark me-1">
+                                <i class="fa fa-linkedin"></i>
+                            </a>
+                            <a href="https://pinterest.com/pin/create/button/?url={{ request.build_absolute_uri }}&media={% if blog.image %}{{ blog.image.url }}{% endif %}&description={{ blog.title|urlencode }}"
+                                target="_blank" class="btn btn-sm btn-outline-dark me-1">
+                                <i class="fa fa-pinterest"></i>
+                            </a>
+                            <a href="mailto:?subject={{ blog.title|urlencode }}&body={{ request.build_absolute_uri }}"
+                                class="btn btn-sm btn-outline-dark me-1">
+                                <i class="fa fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="spacer-single"></div>
+
+                    <!-- Comments Section -->
+                    <div id="blog-comment">
+                        <h4>Comments ({{ comments.count }})</h4>
+                        <div class="spacer-half"></div>
+
+                        {% if comments %}
+                        <ol class="comment-list">
+                            {% for comment in comments %}
+                            <li class="comment-item">
+                                <div class="avatar">
+                                    <img src="{% static 'mysite/images/people/default.jpeg' %}" alt="{{ comment.name }}"
+                                        class="rounded-circle">
+                                </div>
+                                <div class="comment-info">
+                                    <span class="c_name">{{ comment.name }}</span>
+                                    <span class="c_date id-color">{{ comment.created_at|date:"F d, Y" }}</span>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="comment">
+                                    {{ comment.content }}
+                                </div>
+                            </li>
+
+                            <!-- Sub-comments (if you add reply functionality later) -->
+                            {% if comment.replies.all %}
+                            <ol class="comment-list sub-comments">
+                                {% for reply in comment.replies.all %}
+                                <li class="comment-item">
+                                    <div class="avatar">
+                                        <img src="{% static 'mysite/images/people/default.jpeg' %}"
+                                            alt="{{ reply.name }}" class="rounded-circle">
+                                    </div>
+                                    <div class="comment-info">
+                                        <span class="c_name">{{ reply.name }}</span>
+                                        <span class="c_date id-color">{{ reply.created_at|date:"F d, Y" }}</span>
+                                        <div class="clearfix"></div>
+                                    </div>
+                                    <div class="comment">
+                                        {{ reply.content }}
+                                    </div>
+                                </li>
+                                {% endfor %}
+                            </ol>
+                            {% endif %}
+                            {% endfor %}
+                        </ol>
+                        {% else %}
+                        <p class="text-muted">No comments yet. Be the first to comment!</p>
+                        {% endif %}
+
+                        <div class="spacer-single"></div>
+
+                        <!-- Comment Form -->
+                        <div id="comment-form-wrapper">
+                            <h4>Leave a Comment</h4>
+                            <div class="comment_form_holder">
+                                {% if messages %}
+                                {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                        aria-label="Close"></button>
+                                </div>
+                                {% endfor %}
+                                {% endif %}
+
+                                <form id="comment_form" class="form-border" method="post"
+                                    action="">
+                                    {% csrf_token %}
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="id_name" class="form-label">Name <span
+                                                        class="text-danger">*</span></label>
+                                                <input type="text" name="name" id="id_name" class="form-control"
+                                                    placeholder="Your Name" required>
+                                                {% if form.name.errors %}
+                                                <div class="text-danger">{{ form.name.errors }}</div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="id_email" class="form-label">Email <span
+                                                        class="text-danger">*</span></label>
+                                                <input type="email" name="email" id="id_email" class="form-control"
+                                                    placeholder="Your Email" required>
+                                                {% if form.email.errors %}
+                                                <div class="text-danger">{{ form.email.errors }}</div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="id_content" class="form-label">Message <span
+                                                class="text-danger">*</span></label>
+                                        <textarea name="content" id="id_content" cols="10" rows="5" class="form-control"
+                                            placeholder="Your comment..." required></textarea>
+                                        {% if form.content.errors %}
+                                        <div class="text-danger">{{ form.content.errors }}</div>
+                                        {% endif %}
+                                    </div>
+
+                                    <p id="btnsubmit">
+                                        <input type="submit" id="send" value="Post Comment" class="btn-main">
+                                    </p>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div id="sidebar" class="col-md-4">
+                    <!-- Share Widget -->
+                    <div class="widget">
+                        <h4>Share With Friends</h4>
+                        <div class="small-border"></div>
+                        <div class="de-color-icons">
+                            <a href="https://twitter.com/intent/tweet?text={{ blog.title|urlencode }}&url={{ request.build_absolute_uri }}"
+                                target="_blank" class="share-icon">
+                                <i class="fa fa-twitter fa-lg"></i>
+                            </a>
+                            <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}"
+                                target="_blank" class="share-icon">
+                                <i class="fa fa-facebook fa-lg"></i>
+                            </a>
+                            <a href="https://www.reddit.com/submit?url={{ request.build_absolute_uri }}&title={{ blog.title|urlencode }}"
+                                target="_blank" class="share-icon">
+                                <i class="fa fa-reddit fa-lg"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri }}"
+                                target="_blank" class="share-icon">
+                                <i class="fa fa-linkedin fa-lg"></i>
+                            </a>
+                            <a href="https://pinterest.com/pin/create/button/?url={{ request.build_absolute_uri }}&media={% if blog.image %}{{ blog.image.url }}{% endif %}&description={{ blog.title|urlencode }}"
+                                target="_blank" class="share-icon">
+                                <i class="fa fa-pinterest fa-lg"></i>
+                            </a>
+                            <a href="mailto:?subject={{ blog.title|urlencode }}&body={{ request.build_absolute_uri }}"
+                                class="share-icon">
+                                <i class="fa fa-envelope fa-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Recent Posts Widget -->
+                    <div class="widget widget-post">
+                        <h4>Recent Posts</h4>
+                        <div class="small-border"></div>
+                        <ul class="list-unstyled">
+                            {% for recent_post in recent_posts %}
+                            <li class="recent-post-item">
+                                <a href="{% url 'blog_single' slug=recent_post.slug %}" class="text-decoration-none">
+                                    <div class="d-flex align-items-center">
+                                        {% if recent_post.image %}
+                                        <img src="{{ recent_post.image.url }}" alt="{{ recent_post.title }}"
+                                            class="recent-post-img me-3">
+                                        {% else %}
+                                        <img src="{% static 'mysite/images/blog/default.jpg' %}"
+                                            alt="{{ recent_post.title }}" class="recent-post-img me-3">
+                                        {% endif %}
+                                        <div>
+                                            <span class="date text-muted small">{{ recent_post.published_at|date:"M d, Y" }}</span>
+                                            <h6 class="mb-0 recent-post-title">{{ recent_post.title|truncatechars:40 }}
+                                            </h6>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            {% empty %}
+                            <li class="text-muted">No recent posts</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <!-- About Us Widget -->
+                    <div class="widget widget-text">
+                        <h4>About Us</h4>
+                        <div class="small-border"></div>
+                        <p class="small no-bottom">
+                            Welcome to our barbershop blog! We share insights, tips, and stories about barbering,
+                            grooming, and style. Stay tuned for the latest updates from our team of expert barbers.
+                        </p>
+                    </div>
+
+                    <!-- Tags Widget -->
+                    <div class="widget widget_tags">
+                        <h4>Tags</h4>
+                        <div class="small-border"></div>
+                        <ul class="list-inline">
+                            {% if tags %}
+                            {% for tag in tags %}
+                            <li class="list-inline-item mb-2">
+                                <a href="{% url 'blog' %}?search={{ tag }}"
+                                    class="badge bg-light text-dark text-decoration-none p-2">#{{ tag }}</a>
+                            </li>
+                            {% endfor %}
+                            {% else %}
+                            <li class="list-inline-item mb-2">
+                                <a href="#" class="badge bg-light text-dark text-decoration-none p-2">#barbershop</a>
+                            </li>
+                            <li class="list-inline-item mb-2">
+                                <a href="#" class="badge bg-light text-dark text-decoration-none p-2">#haircut</a>
+                            </li>
+                            <li class="list-inline-item mb-2">
+                                <a href="#" class="badge bg-light text-dark text-decoration-none p-2">#grooming</a>
+                            </li>
+                            <li class="list-inline-item mb-2">
+                                <a href="#" class="badge bg-light text-dark text-decoration-none p-2">#style</a>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </div>
+
+                    <!-- Newsletter Widget -->
+                    <div class="widget widget-newsletter">
+                        <h4>Newsletter</h4>
+                        <div class="small-border"></div>
+                        <p>Subscribe to our newsletter for the latest updates and offers.</p>
+                        <form method="post" action="#" class="newsletter-form">
+                            <div class="input-group">
+                                <input type="email" class="form-control" placeholder="Your Email" required>
+                                <button class="btn btn-main" type="submit">Subscribe</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<style>
+    /* Blog Detail Styles */
+    .blog-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    .post-meta {
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .post-meta i {
+        color: #c9a84c;
+    }
+
+    .post-text {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #333;
+    }
+
+    .post-text p {
+        margin-bottom: 1.5rem;
+    }
+
+    /* Comment Styles */
+    .comment-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .comment-item {
+        padding: 20px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .comment-item:last-child {
+        border-bottom: none;
+    }
+
+    .comment-item .avatar {
+        float: left;
+        margin-right: 20px;
+    }
+
+    .comment-item .avatar img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border: 2px solid #f8f9fa;
+    }
+
+    .comment-info {
+        margin-bottom: 10px;
+    }
+
+    .comment-info .c_name {
+        font-weight: 600;
+        font-size: 16px;
+        color: #333;
+    }
+
+    .comment-info .c_date {
+        font-size: 13px;
+        color: #6c757d;
+        margin-left: 15px;
+    }
+
+    .comment {
+        margin-left: 80px;
+        color: #555;
+    }
+
+    .sub-comments {
+        margin-left: 40px;
+    }
+
+    /* Widget Styles */
+    .widget {
+        margin-bottom: 40px;
+        background: #242525;
+        padding: 25px;
+        border-radius: 12px;
+    }
+
+    .widget h4 {
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+    .small-border {
+        width: 30px;
+        height: 3px;
+        background: #c9a84c;
+        margin-bottom: 20px;
+    }
+
+    .de-color-icons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .share-icon {
+        display: inline-block;
+        width: 40px;
+        height: 40px;
+        line-height: 40px;
+        text-align: center;
+        background: #fff;
+        border-radius: 50%;
+        color: #333;
+        transition: all 0.3s ease;
+        border: 1px solid #e9ecef;
+    }
+
+    .share-icon:hover {
+        background: #c9a84c;
+        color: #fff;
+        transform: translateY(-3px);
+    }
+
+    .recent-post-item {
+        padding: 10px 0;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .recent-post-item:last-child {
+        border-bottom: none;
+    }
+
+    .recent-post-img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .recent-post-title {
+        font-size: 14px;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .recent-post-title:hover {
+        color: #c9a84c;
+    }
+
+    .widget_tags .badge {
+        padding: 8px 15px;
+        transition: all 0.3s ease;
+    }
+
+    .widget_tags .badge:hover {
+        background: #c9a84c !important;
+        color: #fff !important;
+    }
+
+    .btn-main {
+        background: #c9a84c;
+        color: #fff;
+        padding: 10px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+        border: none;
+    }
+
+    .btn-main:hover {
+        background: #b8963a;
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(201, 168, 76, 0.3);
+    }
+
+    .btn-outline-dark {
+        transition: all 0.3s ease;
+    }
+
+    .btn-outline-dark:hover {
+        background: #c9a84c;
+        border-color: #c9a84c;
+        color: #fff;
+    }
+
+    .de-separator {
+        width: 50px;
+        height: 3px;
+        background: #c9a84c;
+        margin: 20px auto;
+    }
+
+    /* Form Styles */
+    .form-control {
+        padding: 12px 15px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: #c9a84c;
+        box-shadow: 0 0 0 0.2rem rgba(201, 168, 76, 0.25);
+    }
+
+    .alert {
+        border-radius: 8px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .blog-title {
+            font-size: 1.8rem;
+        }
+
+        .comment {
+            margin-left: 0;
+        }
+
+        .comment-item .avatar {
+            float: none;
+            margin-bottom: 10px;
+        }
+
+        .sub-comments {
+            margin-left: 20px;
+        }
+
+        .widget {
+            padding: 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Initialize jarallax
+        if (typeof jarallax !== 'undefined') {
+            jarallax(document.querySelectorAll('.jarallax'), {
+                speed: 0.5
+            });
+        }
+
+        // Smooth scroll to comment form when clicking reply (if needed)
+        document.querySelectorAll('.c_reply a').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.getElementById('comment-form-wrapper').scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                document.getElementById('id_content').focus();
+            });
+        });
+
+        // Auto-hide alerts after 5 seconds
+        setTimeout(function () {
+            document.querySelectorAll('.alert').forEach(function (alert) {
+                var bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 5000);
+    });
+</script>
+{% endblock %}

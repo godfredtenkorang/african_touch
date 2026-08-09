@@ -1,0 +1,317 @@
+{% extends 'mysite/base.html' %}
+{% load static %}
+{% block content %}
+<!-- content begin -->
+<div class="no-bottom no-top" id="content">
+    <div id="top"></div>
+
+    <section id="subheader" class="jarallax">
+        <img src="{% static 'mysite/images/background/2.jpg' %}" class="jarallax-img" alt="">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3 text-center">
+                    <h1>Create Account</h1>
+                    <div class="de-separator"></div>
+                    <p class="lead">Join our community and enjoy exclusive benefits</p>
+                </div>
+            </div>
+        </div>
+        <div class="de-gradient-edge-bottom"></div>
+    </section>
+
+    <section class="no-top" aria-label="section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3">
+                    <div class="register-wrapper">
+                        {% if messages %}
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        {% endfor %}
+                        {% endif %}
+
+                        <form method="post" action="{% url 'register' %}" class="register-form">
+                            {% csrf_token %}
+
+                            {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {% for error in form.non_field_errors %}
+                                {{ error }}
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_first_name" class="form-label">First Name</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fa fa-user"></i></span>
+                                        <input type="text" name="first_name" id="id_first_name" class="form-control"
+                                            placeholder="First name" value="{{ form.first_name.value|default:'' }}">
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_last_name" class="form-label">Last Name</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fa fa-user"></i></span>
+                                        <input type="text" name="last_name" id="id_last_name" class="form-control"
+                                            placeholder="Last name" value="{{ form.last_name.value|default:'' }}">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="id_username" class="form-label">Username <span
+                                        class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa fa-user-circle"></i></span>
+                                    <input type="text" name="username" id="id_username"
+                                        class="form-control {% if form.username.errors %}is-invalid{% endif %}"
+                                        placeholder="Choose a username" value="{{ form.username.value|default:'' }}"
+                                        required>
+                                </div>
+                                {% if form.username.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.username.errors %}
+                                    {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                <small class="text-muted">Choose a unique username for your account.</small>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="id_email" class="form-label">Email <span
+                                        class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa fa-envelope"></i></span>
+                                    <input type="email" name="email" id="id_email"
+                                        class="form-control {% if form.email.errors %}is-invalid{% endif %}"
+                                        placeholder="Enter your email" value="{{ form.email.value|default:'' }}"
+                                        required>
+                                </div>
+                                {% if form.email.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.email.errors %}
+                                    {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="id_phone_number" class="form-label">Phone Number</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa fa-phone"></i></span>
+                                    <input type="tel" name="phone_number" id="id_phone_number"
+                                        class="form-control {% if form.phone_number.errors %}is-invalid{% endif %}"
+                                        placeholder="Enter your phone number (optional)"
+                                        value="{{ form.phone_number.value|default:'' }}">
+                                </div>
+                                {% if form.phone_number.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.phone_number.errors %}
+                                    {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                <small class="text-muted">You can use your phone number to login later.</small>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="id_password1" class="form-label">Password <span
+                                        class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa fa-lock"></i></span>
+                                    <input type="password" name="password1" id="id_password1"
+                                        class="form-control {% if form.password1.errors %}is-invalid{% endif %}"
+                                        placeholder="Enter password" required>
+                                    <button type="button" class="btn btn-outline-secondary toggle-password"
+                                        data-target="id_password1">
+                                        <i class="fa fa-eye"></i>
+                                    </button>
+                                </div>
+                                {% if form.password1.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.password1.errors %}
+                                    {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                <small class="text-muted">Password must be at least 8 characters long.</small>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="id_password2" class="form-label">Confirm Password <span
+                                        class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa fa-check"></i></span>
+                                    <input type="password" name="password2" id="id_password2"
+                                        class="form-control {% if form.password2.errors %}is-invalid{% endif %}"
+                                        placeholder="Confirm password" required>
+                                    <button type="button" class="btn btn-outline-secondary toggle-password"
+                                        data-target="id_password2">
+                                        <i class="fa fa-eye"></i>
+                                    </button>
+                                </div>
+                                {% if form.password2.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.password2.errors %}
+                                    {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <button type="submit" class="btn-main w-100">
+                                <i class="fa fa-user-plus"></i> Create Account
+                            </button>
+
+                            <div class="text-center mt-4">
+                                <p class="mb-0">Already have an account? <a href="{% url 'login' %}"
+                                        class="login-link">Login Here</a></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<style>
+    .register-wrapper {
+        background: #fff;
+        padding: 50px 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .register-form .form-label {
+        font-weight: 500;
+        color: #1a1a1a;
+        margin-bottom: 8px;
+    }
+
+    .register-form .input-group {
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .register-form .input-group-text {
+        background: #f8f9fa;
+        border: 1px solid #ddd;
+        border-right: none;
+        color: #6c757d;
+    }
+
+    .register-form .form-control {
+        border: 1px solid #ddd;
+        border-left: none;
+        padding: 12px 15px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .register-form .form-control:focus {
+        border-color: #c9a84c;
+        box-shadow: 0 0 0 0.2rem rgba(201, 168, 76, 0.25);
+    }
+
+    .register-form .form-control.is-invalid {
+        border-color: #dc3545;
+    }
+
+    .toggle-password {
+        border: 1px solid #ddd;
+        border-left: none;
+        background: #f8f9fa;
+    }
+
+    .toggle-password:hover {
+        background: #e9ecef;
+    }
+
+    .btn-main {
+        background: #c9a84c;
+        color: #fff;
+        padding: 12px 35px;
+        border-radius: 30px;
+        border: none;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .btn-main:hover {
+        background: #b8963a;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(201, 168, 76, 0.35);
+        color: #fff;
+    }
+
+    .login-link {
+        color: #c9a84c;
+        font-weight: 500;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .login-link:hover {
+        color: #b8963a;
+        text-decoration: underline;
+    }
+
+    .text-danger {
+        color: #dc3545 !important;
+    }
+
+    @media (max-width: 768px) {
+        .register-wrapper {
+            padding: 30px 20px;
+            margin: 0 15px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Initialize jarallax
+        if (typeof jarallax !== 'undefined') {
+            jarallax(document.querySelectorAll('.jarallax'), {
+                speed: 0.5
+            });
+        }
+
+        // Toggle password visibility
+        document.querySelectorAll('.toggle-password').forEach(button => {
+            button.addEventListener('click', function () {
+                const targetId = this.dataset.target;
+                const input = document.getElementById(targetId);
+                const icon = this.querySelector('i');
+
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.className = 'fa fa-eye-slash';
+                } else {
+                    input.type = 'password';
+                    icon.className = 'fa fa-eye';
+                }
+            });
+        });
+
+        // Auto-hide alerts after 5 seconds
+        setTimeout(function () {
+            document.querySelectorAll('.alert').forEach(function (alert) {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 5000);
+    });
+</script>
+{% endblock %}

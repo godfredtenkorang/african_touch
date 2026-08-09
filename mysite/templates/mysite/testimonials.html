@@ -1,0 +1,350 @@
+{% extends 'mysite/base.html' %}
+{% load static %}
+<style>
+    /* Fade-in animation for testimonials */
+.item {
+    opacity: 0;
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.item:nth-child(1) { animation-delay: 0.1s; }
+.item:nth-child(2) { animation-delay: 0.2s; }
+.item:nth-child(3) { animation-delay: 0.3s; }
+.item:nth-child(4) { animation-delay: 0.4s; }
+.item:nth-child(5) { animation-delay: 0.5s; }
+.item:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.item.fade-in {
+    animation: fadeInUp 0.6s ease forwards;
+}
+</style>
+{% block content %}
+<!-- content begin -->
+<div class="no-bottom no-top" id="content">
+    <div id="top"></div>
+
+    <section id="subheader" class="jarallax">
+        <img src="{% static 'mysite/images/background/2.jpg' %}" class="jarallax-img" alt="">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3 text-center">
+                    <h1>Testimonials</h1>
+                    <div class="de-separator"></div>
+                    <p class="lead">What our clients say about us</p>
+                </div>
+            </div>
+        </div>
+        <div class="de-gradient-edge-bottom"></div>
+    </section>
+
+    <section class="no-top" aria-label="section">
+        <div class="container">
+            <!-- Statistics Counter -->
+            <div class="row mb-5">
+                <div class="col-lg-3 col-md-6 text-center mb-4">
+                    <div class="counter-box">
+                        <i class="fa fa-users fa-3x text-gold mb-3"></i>
+                        <h2 class="counter">{{ testimonials.paginator.count }}</h2>
+                        <p>Happy Clients</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center mb-4">
+                    <div class="counter-box">
+                        <i class="fa fa-star fa-3x text-gold mb-3"></i>
+                        <h2 class="counter">4.8</h2>
+                        <p>Average Rating</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center mb-4">
+                    <div class="counter-box">
+                        <i class="fa fa-calendar fa-3x text-gold mb-3"></i>
+                        <h2 class="counter">{{ testimonials.paginator.count|add:"10" }}</h2>
+                        <p>Years of Service</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center mb-4">
+                    <div class="counter-box">
+                        <i class="fa fa-scissors fa-3x text-gold mb-3"></i>
+                        <h2 class="counter">100+</h2>
+                        <p>Services</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" id="testimonials-container">
+                {% if testimonials %}
+                {% for testimonial in testimonials %}
+                <div class="col-lg-4 col-md-6 mb-4 item">
+                    <div class="de_testi">
+                        <blockquote>
+                            <div class="testimonial-rating mb-2">
+                                {% for i in "12345"|make_list %}
+                                {% if forloop.counter <= testimonial.rating %} <i class="fa fa-star text-warning"></i>
+                                    {% else %}
+                                    <i class="fa fa-star-o text-muted"></i>
+                                    {% endif %}
+                                    {% endfor %}
+                            </div>
+                            <p>{{ testimonial.content }}</p>
+                            <div class="de_testi_by">
+                                {% if testimonial.image %}
+                                <img alt="{{ testimonial.name }}" class="rounded-circle"
+                                    src="{{ testimonial.image.url }}">
+                                {% else %}
+                                <img alt="{{ testimonial.name }}" class="rounded-circle"
+                                    src="{% static 'mysite/images/people/default.jpg' %}">
+                                {% endif %}
+                                <div>
+                                    <span>{{ testimonial.name }}</span>
+                                    {% if testimonial.position %}
+                                    <small class="d-block text-muted">{{ testimonial.position }}</small>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </blockquote>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="col-lg-12 text-center">
+                    <div class="spacer-double"></div>
+                    <h3>No Testimonials Yet</h3>
+                    <p>Be the first to share your experience with us!</p>
+                    <div class="spacer-double"></div>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Load More Button -->
+            {% if testimonials.has_next %}
+            <div class="text-center" id="load-more-container">
+                <div class="spacer-single"></div>
+                <button class="btn-main" id="load-more-btn" data-page="{{ testimonials.next_page_number }}">
+                    Load More Testimonials
+                </button>
+                <div class="spinner" id="loading-spinner" style="display: none;">
+                    <i class="fa fa-spinner fa-spin fa-2x"></i>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+</div>
+
+<style>
+    /* Counter Styles */
+    .counter-box {
+        padding: 30px 20px;
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 5px 30px rgba(0, 0, 0, 0.06);
+        transition: transform 0.3s ease;
+    }
+
+    .counter-box:hover {
+        transform: translateY(-5px);
+    }
+
+    .text-gold {
+        color: #c9a84c;
+    }
+
+    .counter-box h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 5px;
+    }
+
+    .counter-box p {
+        color: #6c757d;
+        font-weight: 500;
+        margin-bottom: 0;
+    }
+
+    /* Testimonial Card Styles (same as before) */
+    .de_testi {
+        background: #fff;
+        padding: 30px 25px;
+        border-radius: 15px;
+        box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+    }
+
+    .de_testi:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .de_testi blockquote {
+        margin: 0;
+        padding: 0;
+        border: none;
+    }
+
+    .de_testi blockquote p {
+        font-size: 1rem;
+        line-height: 1.7;
+        color: #555;
+        margin-bottom: 20px;
+        font-style: italic;
+    }
+
+    .de_testi blockquote p::before {
+        content: '\201C';
+        font-size: 2.5rem;
+        color: #c9a84c;
+        margin-right: 5px;
+        font-family: Georgia, serif;
+    }
+
+    .de_testi blockquote p::after {
+        content: '\201D';
+        font-size: 2.5rem;
+        color: #c9a84c;
+        margin-left: 5px;
+        font-family: Georgia, serif;
+    }
+
+    .de_testi_by {
+        display: flex;
+        align-items: center;
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid #f0f0f0;
+    }
+
+    .de_testi_by img {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 50%;
+        margin-right: 15px;
+        border: 2px solid #f8f9fa;
+    }
+
+    .de_testi_by span {
+        font-weight: 600;
+        color: #1a1a1a;
+    }
+
+    .testimonial-rating {
+        display: flex;
+        gap: 3px;
+    }
+
+    .testimonial-rating i {
+        font-size: 0.9rem;
+    }
+
+    .text-warning {
+        color: #f1c40f !important;
+    }
+
+    .btn-main {
+        background: #c9a84c;
+        color: #fff;
+        padding: 12px 40px;
+        border-radius: 30px;
+        border: none;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .btn-main:hover {
+        background: #b8963a;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(201, 168, 76, 0.35);
+    }
+
+    .btn-main:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .counter-box h2 {
+            font-size: 2rem;
+        }
+
+        .de_testi {
+            padding: 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Initialize jarallax
+        if (typeof jarallax !== 'undefined') {
+            jarallax(document.querySelectorAll('.jarallax'), {
+                speed: 0.5
+            });
+        }
+
+        // Load More Functionality
+        const loadMoreBtn = document.getElementById('load-more-btn');
+        const container = document.getElementById('testimonials-container');
+        const spinner = document.getElementById('loading-spinner');
+
+        if (loadMoreBtn) {
+            loadMoreBtn.addEventListener('click', function () {
+                const page = this.dataset.page;
+                spinner.style.display = 'block';
+                this.disabled = true;
+                this.textContent = 'Loading...';
+
+                fetch(`{% url 'mysite:load_more_testimonials' %}?page=${page}`, {
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.html) {
+                            container.insertAdjacentHTML('beforeend', data.html);
+
+                            if (data.has_next) {
+                                loadMoreBtn.dataset.page = data.next_page;
+                                loadMoreBtn.textContent = 'Load More Testimonials';
+                                loadMoreBtn.disabled = false;
+                            } else {
+                                loadMoreBtn.style.display = 'none';
+                            }
+
+                            // Animate new items
+                            const newItems = container.querySelectorAll('.item:not(.fade-in)');
+                            newItems.forEach(item => {
+                                item.classList.add('fade-in');
+                            });
+                        }
+                        spinner.style.display = 'none';
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        spinner.style.display = 'none';
+                        loadMoreBtn.textContent = 'Try Again';
+                        loadMoreBtn.disabled = false;
+                    });
+            });
+        }
+    });
+</script>
+{% endblock %}

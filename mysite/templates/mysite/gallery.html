@@ -1,0 +1,91 @@
+{% extends 'mysite/base.html' %}
+{% load static %}
+{% block content %}
+        <!-- content begin -->
+        <div class="no-bottom no-top" id="content">
+            <div id="top"></div>
+
+            <section id="subheader" class="jarallax">
+                <img src="{% static 'mysite/images/background/2.jpg' %}" class="jarallax-img" alt="">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-6 offset-lg-3 text-center">
+                            <h1>Gallery</h1>
+                            <div class="de-separator"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="de-gradient-edge-bottom"></div>
+            </section>
+
+            <section class="no-top no-bottom" aria-label="section">
+                <div class="container-fluid">
+                    {% if images %}
+                    <div id="gallery" class="row g-3">
+
+                        <!-- Loop through all gallery images -->
+                        {% for image in images %}
+                            {% if forloop.counter0|divisibleby:4 and forloop.counter0 != 0 %}
+                            <!-- Start new row after every 4 images (you can adjust this) -->
+                            {% endif %}
+                            <div class="col-md-4 item {% if forloop.counter == 4 %}col-md-8{% endif %}">
+                                <div class="de-image-hover rounded">
+                                    <a href="{{ image.image.url }}" class="image-popup">                                
+                                        <span class="dih-title-wrap">
+                                            <span class="dih-title">
+                                                {% if image.caption %}
+                                                    {{ image.caption }}
+                                                {% else %}
+                                                    African Touch
+                                                {% endif %}
+                                            </span>
+                                        </span>
+                                        <span class="dih-overlay"></span>
+                                        <img src="{{ image.image.url }}" class="lazy img-fluid" alt="{{ image.caption|default:'Gallery Image' }}">
+                                    </a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                        
+                        
+                        
+                        
+                        
+
+                        
+                        
+
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-images" style="font-size: 4rem; color: #ccc;"></i>
+                        <h3 class="mt-3">No gallery images available</h3>
+                        <p>Check back soon for our latest work!</p>
+
+                    </div>
+                    {% endif %}
+                </div>                    
+            </section>
+            
+        </div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Optional: Add lightbox/gallery script -->
+<script>
+    $(document).ready(function () {
+        // Initialize image popup/lightbox if you have one
+        $('.image-popup').magnificPopup({
+            type: 'image',
+            gallery: {
+                enabled: true,
+                navigateByImgClick: true,
+                preload: [0, 1]
+            },
+            image: {
+                verticalFit: true
+            }
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,405 @@
+{% extends 'mysite/base.html' %}
+{% load static %}
+{% block content %}
+<!-- content begin -->
+<div class="no-bottom no-top" id="content">
+    <div id="top"></div>
+
+    <section id="subheader" class="jarallax">
+        <img src="{% static 'mysite/images/background/2.jpg' %}" class="jarallax-img" alt="">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3 text-center">
+                    <h1>Login</h1>
+                    <div class="de-separator"></div>
+                    <p class="lead">Welcome back! Please login to your account</p>
+                </div>
+            </div>
+        </div>
+        <div class="de-gradient-edge-bottom"></div>
+    </section>
+
+    <section class="no-top" aria-label="section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3">
+                    <div class="login-wrapper">
+                        <!-- Messages -->
+                        {% if messages %}
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        {% endfor %}
+                        {% endif %}
+
+                        <!-- Login Form -->
+                        <form method="post" action="" class="login-form">
+                            {% csrf_token %}
+
+                            <!-- Non-field errors -->
+                            {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {% for error in form.non_field_errors %}
+                                {{ error }}
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+
+                            <div class="mb-4">
+                                <label for="id_username" class="form-label">Username or Email</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa fa-user"></i></span>
+                                    <input type="text" name="username" id="id_username"
+                                        class="form-control {% if form.username.errors %}is-invalid{% endif %}"
+                                        placeholder="Enter your username or email"
+                                        value="{{ form.username.value|default:'' }}" required>
+                                </div>
+                                {% if form.username.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.username.errors %}
+                                    {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="id_password" class="form-label">Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa fa-lock"></i></span>
+                                    <input type="password" name="password" id="id_password"
+                                        class="form-control {% if form.password.errors %}is-invalid{% endif %}"
+                                        placeholder="Enter your password" required>
+                                    <button type="button" class="btn btn-outline-secondary toggle-password"
+                                        data-target="id_password">
+                                        <i class="fa fa-eye"></i>
+                                    </button>
+                                </div>
+                                {% if form.password.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.password.errors %}
+                                    {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="mb-4 d-flex justify-content-between align-items-center">
+                                <div class="form-check">
+                                    <input type="checkbox" name="remember" id="id_remember" class="form-check-input">
+                                    <label for="id_remember" class="form-check-label">Remember Me</label>
+                                </div>
+                                <a href="" class="forgot-password-link">Forgot
+                                    Password?</a>
+                            </div>
+
+                            <button type="submit" class="btn-main w-100">
+                                <i class="fa fa-sign-in"></i> Login
+                            </button>
+
+                            <div class="text-center mt-4">
+                                <p class="mb-0">Don't have an account? <a href=""
+                                        class="register-link">Register Here</a></p>
+                            </div>
+
+                            <!-- Social Login Options (Optional) -->
+                            <div class="social-login mt-4">
+                                <div class="divider">
+                                    <span>Or continue with</span>
+                                </div>
+                                <div class="social-buttons d-flex gap-3 justify-content-center">
+                                    <a href="#" class="btn-social btn-google">
+                                        <i class="fa fa-google"></i> Google
+                                    </a>
+                                    <a href="#" class="btn-social btn-facebook">
+                                        <i class="fa fa-facebook"></i> Facebook
+                                    </a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<style>
+    /* Login Page Styles */
+    .login-wrapper {
+        background: #fff;
+        padding: 50px 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .login-form .form-label {
+        font-weight: 500;
+        color: #1a1a1a;
+        margin-bottom: 8px;
+    }
+
+    .login-form .input-group {
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .login-form .input-group-text {
+        background: #f8f9fa;
+        border: 1px solid #ddd;
+        border-right: none;
+        color: #6c757d;
+    }
+
+    .login-form .form-control {
+        border: 1px solid #ddd;
+        border-left: none;
+        padding: 12px 15px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .login-form .form-control:focus {
+        border-color: #c9a84c;
+        box-shadow: 0 0 0 0.2rem rgba(201, 168, 76, 0.25);
+        border-left: none;
+    }
+
+    .login-form .form-control.is-invalid {
+        border-color: #dc3545;
+    }
+
+    .login-form .form-control.is-invalid:focus {
+        box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+    }
+
+    .toggle-password {
+        border: 1px solid #ddd;
+        border-left: none;
+        background: #f8f9fa;
+        transition: all 0.3s ease;
+    }
+
+    .toggle-password:hover {
+        background: #e9ecef;
+    }
+
+    .toggle-password:focus {
+        box-shadow: none;
+    }
+
+    .form-check-input:checked {
+        background-color: #c9a84c;
+        border-color: #c9a84c;
+    }
+
+    .forgot-password-link {
+        color: #c9a84c;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+
+    .forgot-password-link:hover {
+        color: #b8963a;
+        text-decoration: underline;
+    }
+
+    .register-link {
+        color: #c9a84c;
+        font-weight: 500;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .register-link:hover {
+        color: #b8963a;
+        text-decoration: underline;
+    }
+
+    .btn-main {
+        background: #c9a84c;
+        color: #fff;
+        padding: 12px 35px;
+        border-radius: 30px;
+        border: none;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 1rem;
+    }
+
+    .btn-main:hover {
+        background: #b8963a;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(201, 168, 76, 0.35);
+        color: #fff;
+    }
+
+    .btn-main:active {
+        transform: translateY(0);
+    }
+
+    /* Social Login */
+    .divider {
+        position: relative;
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    .divider::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: #e9ecef;
+    }
+
+    .divider span {
+        background: #fff;
+        padding: 0 20px;
+        color: #6c757d;
+        font-size: 0.9rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .btn-social {
+        padding: 10px 25px;
+        border-radius: 30px;
+        text-decoration: none;
+        color: #fff;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+    }
+
+    .btn-social:hover {
+        transform: translateY(-2px);
+        color: #fff;
+    }
+
+    .btn-google {
+        background: #db4437;
+    }
+
+    .btn-google:hover {
+        background: #c53929;
+        color: #fff;
+    }
+
+    .btn-facebook {
+        background: #4267B2;
+    }
+
+    .btn-facebook:hover {
+        background: #365899;
+        color: #fff;
+    }
+
+    /* Alert Styles */
+    .alert {
+        border-radius: 8px;
+        border: none;
+    }
+
+    .alert-success {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .alert-danger {
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+    .alert-warning {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .alert-info {
+        background: #d1ecf1;
+        color: #0c5460;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .login-wrapper {
+            padding: 30px 20px;
+            margin: 0 15px;
+        }
+
+        .social-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .btn-social {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .login-wrapper {
+        animation: fadeIn 0.6s ease-in-out;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Initialize jarallax
+        if (typeof jarallax !== 'undefined') {
+            jarallax(document.querySelectorAll('.jarallax'), {
+                speed: 0.5
+            });
+        }
+
+        // Toggle password visibility
+        document.querySelectorAll('.toggle-password').forEach(button => {
+            button.addEventListener('click', function () {
+                const targetId = this.dataset.target;
+                const input = document.getElementById(targetId);
+                const icon = this.querySelector('i');
+
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.className = 'fa fa-eye-slash';
+                } else {
+                    input.type = 'password';
+                    icon.className = 'fa fa-eye';
+                }
+            });
+        });
+
+        // Auto-hide alerts after 5 seconds
+        setTimeout(function () {
+            document.querySelectorAll('.alert').forEach(function (alert) {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 5000);
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,177 @@
+{% extends 'mysite/base.html' %}
+{% load static %}
+{% block content %}
+<!-- content begin -->
+<div class="no-bottom no-top" id="content">
+    <div id="top"></div>
+
+    <section id="subheader" class="jarallax">
+        <img src="{% static 'mysite/images/background/3.jpg' %}" class="jarallax-img" alt="">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3 text-center">
+                    <h1>Our Team</h1>
+                    <div class="de-separator"></div>
+                    <p class="lead">Meet our talented and experienced barbers who are passionate about their craft</p>
+                </div>
+            </div>
+        </div>
+        <div class="de-gradient-edge-bottom"></div>
+    </section>
+
+    <section class="no-top" aria-label="section">
+        <div class="container">
+            {% if teams %}
+            <!-- Loop through team members with alternating layout -->
+            {% for team_member in teams %}
+            <div class="row gx-5 align-items-center {% if forloop.counter > 1 %}mt-5{% endif %}">
+                {% if forloop.counter|divisibleby:2 %}
+                <!-- Even numbered items: Image on right, content on left -->
+                <div class="col-lg-5 order-lg-1 order-2 offset-lg-1">
+                    <h2>{{ team_member.name }}</h2>
+                    {% if team_member.position %}
+                    <h5 class="text-muted mb-3">{{ team_member.position }}</h5>
+                    {% endif %}
+                    <p>{{ team_member.bio }}</p>
+                    {% if team_member.facebook or team_member.twitter or team_member.instagram %}
+                    <div class="social-icons">
+                        {% if team_member.facebook %}
+                        <a href="{{ team_member.facebook }}" target="_blank"><i class="fa fa-facebook fa-lg"></i></a>
+                        {% endif %}
+                        {% if team_member.twitter %}
+                        <a href="{{ team_member.twitter }}" target="_blank"><i class="fa fa-twitter fa-lg"></i></a>
+                        {% endif %}
+                        {% if team_member.instagram %}
+                        <a href="{{ team_member.instagram }}" target="_blank"><i class="fa fa-instagram fa-lg"></i></a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="col-lg-5 order-lg-2 order-1 text-center" data-jarallax-element="-20">
+                    <div class="de-box-a">
+                        <div class="d-image">
+                            {% if team_member.image %}
+                            <img src="{{ team_member.image.url }}" alt="{{ team_member.name }}">
+                            {% else %}
+                            <img src="{% static 'mysite/images/team/default.jpg' %}" alt="{{ team_member.name }}">
+                            {% endif %}
+                        </div>
+                        <div class="d-deco-1"></div>
+                        <div class="d-deco-2"></div>
+                    </div>
+                    <div class="spacer-20"></div>
+                </div>
+                {% else %}
+                <!-- Odd numbered items: Image on left, content on right -->
+                <div class="col-lg-5 offset-lg-1 text-center" data-jarallax-element="-20">
+                    <div class="de-box-a">
+                        <div class="d-image">
+                            {% if team_member.image %}
+                            <img src="{{ team_member.image.url }}" alt="{{ team_member.name }}">
+                            {% else %}
+                            <img src="{% static 'mysite/images/team/default.jpg' %}" alt="{{ team_member.name }}">
+                            {% endif %}
+                        </div>
+                        <div class="d-deco-1"></div>
+                        <div class="d-deco-2"></div>
+                    </div>
+                    <div class="spacer-20"></div>
+                </div>
+
+                <div class="col-lg-5">
+                    <h2>{{ team_member.name }}</h2>
+                    {% if team_member.position %}
+                    <h5 class="text-muted mb-3">{{ team_member.position }}</h5>
+                    {% endif %}
+                    <p>{{ team_member.bio }}</p>
+                    {% if team_member.facebook or team_member.twitter or team_member.instagram %}
+                    <div class="social-icons">
+                        {% if team_member.facebook %}
+                        <a href="{{ team_member.facebook }}" target="_blank"><i class="fa fa-facebook fa-lg"></i></a>
+                        {% endif %}
+                        {% if team_member.twitter %}
+                        <a href="{{ team_member.twitter }}" target="_blank"><i class="fa fa-twitter fa-lg"></i></a>
+                        {% endif %}
+                        {% if team_member.instagram %}
+                        <a href="{{ team_member.instagram }}" target="_blank"><i class="fa fa-instagram fa-lg"></i></a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Add separator between team members except after the last one -->
+            {% if not forloop.last %}
+            <div class="spacer-double"></div>
+            {% endif %}
+            {% endfor %}
+
+            <!-- Pagination if needed -->
+            {% if teams.has_other_pages %}
+            <div class="spacer-double"></div>
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="pagination">
+                        {% if teams.has_previous %}
+                        <a href="?page={{ teams.previous_page_number }}">&laquo;</a>
+                        {% endif %}
+
+                        {% for i in teams.paginator.page_range %}
+                        {% if teams.number == i %}
+                        <a href="#" class="active">{{ i }}</a>
+                        {% else %}
+                        <a href="?page={{ i }}">{{ i }}</a>
+                        {% endif %}
+                        {% endfor %}
+
+                        {% if teams.has_next %}
+                        <a href="?page={{ teams.next_page_number }}">&raquo;</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            {% else %}
+            <!-- No team members found -->
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="spacer-double"></div>
+                    <h3>No team members available</h3>
+                    <p>Please check back later for our talented team.</p>
+                    <div class="spacer-double"></div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Call to Action Section -->
+            <div class="spacer-double"></div>
+            <div class="row">
+                <div class="col-lg-8 offset-lg-2 text-center">
+                    <div class="de-box bg-dark text-light p-5 rounded">
+                        <h3 class="text-light">Book Your Appointment Today</h3>
+                        <p class="lead">Our talented team is ready to give you the perfect look. Choose your preferred
+                            barber and book online now!</p>
+                        <a class="btn-main" href="{% url 'booking' %}">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="spacer-double"></div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+    // Initialize jarallax for parallax effects if needed
+    document.addEventListener('DOMContentLoaded', function () {
+        if (typeof jarallax !== 'undefined') {
+            jarallax(document.querySelectorAll('.jarallax'), {
+                speed: 0.5
+            });
+        }
+    });
+</script>
+{% endblock %}

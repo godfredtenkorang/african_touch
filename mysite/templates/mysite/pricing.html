@@ -1,0 +1,326 @@
+{% extends 'mysite/base.html' %}
+{% load static %}
+{% block content %}
+<!-- content begin -->
+<div class="no-bottom no-top" id="content">
+    <div id="top"></div>
+
+    <section id="subheader" class="jarallax">
+        <img src="{% static 'mysite/images/background/2.jpg' %}" class="jarallax-img" alt="">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3 text-center">
+                    <h1>Our Pricing</h1>
+                    <div class="de-separator"></div>
+                    <p class="lead">Quality grooming services at affordable prices</p>
+                </div>
+            </div>
+        </div>
+        <div class="de-gradient-edge-bottom"></div>
+    </section>
+
+    <section class="no-top" aria-label="section">
+        <div class="container">
+            {% if categorized_pricing %}
+            <!-- Tab Navigation -->
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <ul class="nav nav-pills mb-5 justify-content-center" id="pricing-tabs" role="tablist">
+                        {% for category_name, items in categorized_pricing.items %}
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link {% if forloop.first %}active{% endif %}"
+                                id="{{ category_name|slugify }}-tab" data-bs-toggle="pill"
+                                data-bs-target="#{{ category_name|slugify }}" type="button" role="tab">
+                                {{ category_name }}
+                            </button>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content" id="pricing-tab-content">
+                {% for category_name, items in categorized_pricing.items %}
+                <div class="tab-pane fade {% if forloop.first %}show active{% endif %}" id="{{ category_name|slugify }}"
+                    role="tabpanel">
+                    <div class="row justify-content-center">
+                        {% for item in items %}
+                        <div class="col-lg-4 col-md-6 mb-4">
+                            <div class="pricing-card">
+                                <div class="pricing-header">
+                                    <h3>{{ item.name }}</h3>
+                                    {% if item.description %}
+                                    <p class="text-muted">{{ item.description }}</p>
+                                    {% endif %}
+                                </div>
+                                <div class="pricing-price">
+                                    <span class="currency">$</span>
+                                    <span class="amount">{{ item.price }}</span>
+                                </div>
+                                <div class="pricing-footer">
+                                    <a href="" class="btn-main">Book Now</a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <!-- No pricing found -->
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="spacer-double"></div>
+                    <h3>Pricing Information Coming Soon</h3>
+                    <p>We're currently updating our pricing. Please check back later.</p>
+                    <div class="spacer-double"></div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Call to Action -->
+            <div class="spacer-double"></div>
+            <div class="row">
+                <div class="col-lg-8 offset-lg-2 text-center">
+                    <div class="de-box bg-dark text-light p-5 rounded">
+                        <h3 class="text-light">Ready to Book Your Appointment?</h3>
+                        <p class="lead">Experience our premium grooming services today.</p>
+                        <a class="btn-main" href="">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="spacer-double"></div>
+        </div>
+    </section>
+</div>
+
+<style>
+    /* Pricing Tab Styles */
+    .nav-pills .nav-link {
+        color: #333;
+        background: #f8f9fa;
+        padding: 12px 30px;
+        border-radius: 30px;
+        margin: 0 5px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+
+    .nav-pills .nav-link:hover {
+        background: #e9ecef;
+        border-color: #c9a84c;
+    }
+
+    .nav-pills .nav-link.active {
+        background: #c9a84c;
+        color: #fff;
+        border-color: #c9a84c;
+    }
+
+    .pricing-card {
+        background: #fff;
+        border-radius: 15px;
+        padding: 35px 25px 30px;
+        text-align: center;
+        box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .pricing-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #c9a84c, #e8d5a3);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .pricing-card:hover::before {
+        opacity: 1;
+    }
+
+    .pricing-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .pricing-header h3 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #1a1a1a;
+        margin-bottom: 5px;
+    }
+
+    .pricing-header p {
+        font-size: 0.9rem;
+        color: #6c757d;
+        margin-bottom: 0;
+    }
+
+    .pricing-price {
+        padding: 20px 0;
+        margin: 15px 0;
+        border-top: 2px solid #f8f9fa;
+        border-bottom: 2px solid #f8f9fa;
+    }
+
+    .pricing-price .currency {
+        font-size: 1.5rem;
+        font-weight: 300;
+        color: #6c757d;
+        vertical-align: top;
+    }
+
+    .pricing-price .amount {
+        font-size: 3rem;
+        font-weight: 700;
+        color: #c9a84c;
+        line-height: 1;
+    }
+
+    .pricing-footer {
+        margin-top: auto;
+        padding-top: 20px;
+    }
+
+    .btn-main {
+        background: #c9a84c;
+        color: #fff;
+        padding: 10px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+        border: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+    }
+
+    .btn-main:hover {
+        background: #b8963a;
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(201, 168, 76, 0.3);
+    }
+
+    .de-box {
+        padding: 50px 40px;
+        background: #1a1a1a;
+        border-radius: 15px;
+    }
+
+    .text-light {
+        color: #fff;
+    }
+
+    .lead {
+        font-size: 1.2rem;
+        opacity: 0.9;
+    }
+
+    .de-separator {
+        width: 50px;
+        height: 3px;
+        background: #c9a84c;
+        margin: 15px auto 25px;
+    }
+
+    .spacer-double {
+        height: 60px;
+        clear: both;
+    }
+
+    /* Tab Content Animation */
+    .tab-pane {
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+        .pricing-price .amount {
+            font-size: 2.8rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .nav-pills .nav-link {
+            padding: 8px 18px;
+            font-size: 0.85rem;
+            margin: 3px;
+        }
+
+        .pricing-price .amount {
+            font-size: 2.5rem;
+        }
+
+        .de-box {
+            padding: 30px 20px;
+            margin: 0 10px;
+        }
+
+        .pricing-card {
+            padding: 25px 20px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .nav-pills {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            justify-content: flex-start !important;
+        }
+
+        .nav-pills .nav-link {
+            white-space: nowrap;
+            padding: 6px 15px;
+            font-size: 0.8rem;
+        }
+
+        .pricing-price .amount {
+            font-size: 2.2rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Initialize jarallax
+        if (typeof jarallax !== 'undefined') {
+            jarallax(document.querySelectorAll('.jarallax'), {
+                speed: 0.5
+            });
+        }
+
+        // Initialize WOW.js for animations (if using)
+        if (typeof WOW !== 'undefined') {
+            new WOW().init();
+        }
+    });
+</script>
+{% endblock %}
